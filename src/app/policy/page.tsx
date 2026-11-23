@@ -46,18 +46,23 @@ export default function PolicyPage() {
 
       <section className="policy-hero" aria-labelledby="policy-title">
         <div className="policy-hero-title">
-          <h1 id="policy-title">Our Policy</h1>
+          <h1 id="policy-title">Our Ethics Policy</h1>
         </div>
       </section>
 
       <div className="policy-intro">
         <p>
-          Kinetic Electromechanical operates in diverse and complex environments, where safety,
-          health, environmental and ethical responsibilities are central to our work.
+          Kinetic Electromechanic operates across Nigeria in diverse and complex engineering environments,
+          where safety, health, environmental stewardship, and uncompromising ethical conduct are fundamental
+          to every project. Consequently, the expectations of our clients, regulatory authorities, and partner
+          communities regarding industry integrity and technical excellence are exceptionally high. Our core
+          values, at the heart of our Code of Conduct, guide our actions and anchor our relationships with all stakeholders.
         </p>
         <p>
-          Our values guide our actions and relationships with stakeholders. We are committed to
-          conducting ourselves responsibly and maintaining high standards across every engagement.
+          Our ambition requires us, and all our employees, engineers, and technicians, to conduct ourselves in an
+          exemplary manner across every engagement. Our Ethics and Compliance Committee ensures strict compliance
+          with this principle and can be contacted by all our external and internal stakeholders regarding any questions
+          or reports relating to an ethical risk.
         </p>
       </div>
 

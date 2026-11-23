@@ -385,6 +385,187 @@ main {
   flex: 0 0 clamp(12rem, 18vw, 18rem);
 }
 
+/* ── Policy page ─────────────────────────────────────────────── */
+.policy-page {
+  background: var(--white);
+  min-height: calc(100svh - var(--header-height));
+  padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 7vw, 8rem) 5rem;
+}
+
+.policy-breadcrumb {
+  align-items: center;
+  display: flex;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 13px;
+  gap: 0.8rem;
+  margin: 0 auto clamp(1.5rem, 3vw, 2.5rem);
+  max-width: 1060px;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.policy-breadcrumb a {
+  color: var(--orange-500);
+}
+
+.policy-breadcrumb span {
+  color: var(--text);
+}
+
+.policy-breadcrumb span[aria-hidden="true"] {
+  color: var(--text-muted);
+}
+
+.policy-hero {
+  aspect-ratio: 2000 / 840;
+  background:
+    linear-gradient(to bottom, transparent 36%, rgba(255, 255, 255, 0.45) 58%, rgba(255, 255, 255, 0.92) 78%, var(--white) 100%),
+    url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=2000&q=85") center 30% / cover;
+  border-radius: 6px;
+  margin: 0 auto;
+  max-width: 1060px;
+  overflow: hidden;
+  position: relative;
+}
+
+.policy-hero-title {
+  bottom: 0;
+  left: 0;
+  padding: 1.5rem clamp(0.75rem, 2vw, 1.5rem) 1.25rem;
+  position: absolute;
+  right: 0;
+}
+
+.policy-hero h1 {
+  color: #2b3342;
+  font-family: var(--font-nunito), sans-serif;
+  font-size: clamp(2rem, 3.2vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0;
+}
+
+.policy-intro {
+  color: #374151;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 15.5px;
+  gap: 1.25rem;
+  line-height: 1.68;
+  margin: 1.75rem auto 0;
+  max-width: 1060px;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.policy-intro p {
+  margin: 0;
+}
+
+.policy-more {
+  margin: clamp(3.5rem, 6vw, 5.5rem) auto 0;
+  max-width: 1060px;
+  padding: 0 clamp(0.75rem, 2vw, 1.5rem);
+}
+
+.policy-more h2 {
+  color: var(--navy-700);
+  font-family: var(--font-nunito), sans-serif;
+  font-size: 26px;
+  font-weight: 500;
+  margin: 0 0 1.75rem;
+}
+
+.policy-card-track {
+  display: flex;
+  gap: 1.5rem;
+  overflow-x: auto;
+  padding-bottom: 0.5rem;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.policy-card-track::-webkit-scrollbar {
+  display: none;
+}
+
+.policy-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+  display: flex;
+  flex: 0 0 240px;
+  flex-direction: column;
+  overflow: hidden;
+  scroll-snap-align: start;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.policy-card:hover {
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.09);
+  transform: translateY(-3px);
+}
+
+.policy-card-image {
+  aspect-ratio: 16 / 10;
+  background-position: center;
+  background-size: cover;
+  width: 100%;
+}
+
+.policy-card-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 1.25rem;
+}
+
+.policy-card-content h3 {
+  color: var(--navy-800);
+  font-family: var(--font-nunito), sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.35;
+  margin: 0 0 1rem;
+}
+
+.policy-card-content a {
+  align-items: center;
+  color: var(--orange-600);
+  display: inline-flex;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.policy-card-content a span {
+  font-size: 11px;
+}
+
+.policy-slider-controls {
+  display: flex;
+  gap: 0.75rem;
+  justify-content: flex-end;
+  margin-top: 1.25rem;
+}
+
+.policy-slider-controls button {
+  align-items: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  color: var(--navy-800);
+  cursor: pointer;
+  display: flex;
+  font-size: 1.1rem;
+  height: 2.5rem;
+  justify-content: center;
+  width: 2.5rem;
+}
+
 
 a {
   color: inherit;
@@ -1992,11 +2173,13 @@ button {
     flex-wrap: wrap;
     gap: 0.45rem;
     margin-bottom: 1.5rem;
+    padding: 0;
   }
   .about-hero,
   .identity-hero,
   .policy-hero {
     aspect-ratio: 1.35;
+    border-radius: 0;
     margin-left: -0.75rem;
     margin-right: -0.75rem;
   }
@@ -2046,6 +2229,7 @@ button {
   .policy-intro {
     font-size: 15px;
     line-height: 24px;
+    padding: 0;
   }
   .identity-ethics {
     margin-top: 3rem;
