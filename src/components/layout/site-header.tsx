@@ -63,24 +63,30 @@ interface MobileNavItem {
   label: string;
   href: string;
   hasChevron?: boolean;
+}
+
+interface MobileUtilityLink {
+  label: string;
+  href: string;
+  icon: "phone" | "envelope" | "globe";
   isExternal?: boolean;
 }
 
-// Nav items for the mobile panel — matches the user's reference design
+// Clean, verified menu links strictly matching the project's actual routes
 const mobileNavItems: MobileNavItem[] = [
   { label: "Home", href: "/", hasChevron: false },
   { label: "Our Company", href: "/about", hasChevron: true },
-  { label: "Sustainability", href: "/policy#sustainability", hasChevron: true },
-  { label: "Investors", href: "/about", hasChevron: false },
-  { label: "Newsroom", href: "#news", hasChevron: false, isExternal: true },
-  { label: "Careers", href: "/contact", hasChevron: true },
-  { label: "News", href: "#news", hasChevron: true },
+  { label: "Our Identity", href: "/about/identity", hasChevron: true },
+  { label: "Services", href: "/services", hasChevron: true },
+  { label: "Policy", href: "/policy", hasChevron: true },
+  { label: "Portfolio", href: "/projects", hasChevron: true },
+  { label: "Contact Us", href: "/contact", hasChevron: false }
 ];
 
-const mobileUtilityLinks = [
-  { label: "Clients websites", href: "#", icon: "monitor" },
-  { label: "Contact", href: "/contact", icon: "envelope" },
-  { label: "Our presence in the world", href: "/about/identity", icon: "globe" },
+const mobileUtilityLinks: MobileUtilityLink[] = [
+  { label: "+234 803 545 7405", href: "tel:+2348035457405", icon: "phone", isExternal: true },
+  { label: "info@kineticelectromechanic.com", href: "mailto:info@kineticelectromechanic.com", icon: "envelope", isExternal: true },
+  { label: "Port Harcourt, Nigeria", href: "/about/identity", icon: "globe" }
 ];
 
 export function SiteHeader() {
@@ -158,7 +164,7 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile nav panel drawer (matches reference image) */}
+      {/* Mobile nav panel drawer (matches reference image layout & clean links) */}
       <div
         id="mobile-nav-panel"
         className={`mobile-nav-panel${menuOpen ? " is-open" : ""}`}
@@ -179,7 +185,7 @@ export function SiteHeader() {
           </button>
         </div>
 
-        {/* Primary nav links */}
+        {/* Primary nav links — only valid routes */}
         <nav className="mobile-panel-nav" aria-label="Mobile navigation">
           <ul>
             {mobileNavItems.map((item) => (
@@ -190,11 +196,6 @@ export function SiteHeader() {
                   onClick={() => setMenuOpen(false)}
                 >
                   <span>{item.label}</span>
-                  {item.isExternal && (
-                    <span className="mobile-panel-external-icon" aria-hidden="true">
-                      <ExternalLinkIcon />
-                    </span>
-                  )}
                 </Link>
                 {item.hasChevron && (
                   <span className="mobile-panel-chevron" aria-hidden="true">
@@ -206,25 +207,40 @@ export function SiteHeader() {
           </ul>
         </nav>
 
-        {/* Utility links matching reference image */}
+        {/* Clean, authentic utility section */}
         <div className="mobile-panel-utility">
-          {mobileUtilityLinks.map((link) => (
-            <Link
-              key={link.label}
-              href={link.href}
-              className="mobile-panel-utility-link"
-              onClick={() => setMenuOpen(false)}
-            >
-              <span className="mobile-panel-utility-icon" aria-hidden="true">
-                {link.icon === "monitor" && <MonitorIcon />}
-                {link.icon === "envelope" && <EnvelopeIcon />}
-                {link.icon === "globe" && <GlobeIcon />}
-              </span>
-              <span>{link.label}</span>
-            </Link>
-          ))}
+          {mobileUtilityLinks.map((link) =>
+            link.isExternal ? (
+              <a
+                key={link.label}
+                href={link.href}
+                className="mobile-panel-utility-link"
+              >
+                <span className="mobile-panel-utility-icon" aria-hidden="true">
+                  {link.icon === "phone" && <PhoneOutlineIcon />}
+                  {link.icon === "envelope" && <EnvelopeIcon />}
+                  {link.icon === "globe" && <GlobeIcon />}
+                </span>
+                <span>{link.label}</span>
+              </a>
+            ) : (
+              <Link
+                key={link.label}
+                href={link.href}
+                className="mobile-panel-utility-link"
+                onClick={() => setMenuOpen(false)}
+              >
+                <span className="mobile-panel-utility-icon" aria-hidden="true">
+                  {link.icon === "phone" && <PhoneOutlineIcon />}
+                  {link.icon === "envelope" && <EnvelopeIcon />}
+                  {link.icon === "globe" && <GlobeIcon />}
+                </span>
+                <span>{link.label}</span>
+              </Link>
+            )
+          )}
           <div className="mobile-panel-language">
-            <span>English</span>
+            <span>Nigeria (EN)</span>
             <span className="mobile-panel-chevron" aria-hidden="true">
               <ChevronRightIcon />
             </span>
@@ -312,20 +328,10 @@ function ChevronRightIcon() {
   );
 }
 
-function ExternalLinkIcon() {
-  return (
-    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-      <path d="M4 1.5H12.5V10M12.5 1.5L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function MonitorIcon() {
+function PhoneOutlineIcon() {
   return (
     <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="2" y="3" width="16" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-      <line x1="6" y1="17" x2="14" y2="17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
-      <line x1="10" y1="14" x2="10" y2="17" stroke="currentColor" strokeWidth="1.8" />
+      <path d="M3.5 3h3l1.8 4.2-1.8 1.8c1.3 2.7 3.2 4.6 5.9 5.9l1.8-1.8 4.2 1.8v3c0 0.8-.7 1.5-1.5 1.5C8.8 19.4 1 11.6 1.4 3.5c0-.8.7-1.5 1.5-1.5h.6Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
