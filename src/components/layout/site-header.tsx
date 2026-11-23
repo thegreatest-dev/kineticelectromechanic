@@ -42,7 +42,7 @@ const policyMenu: MenuSectionData[] = [
     links: [
       { label: "Sustainability", href: "/policy#sustainability" },
       { label: "Health, Safety & Environment", href: "/policy#health-safety-environment" },
-      { label: "Quality Assurance", href: "/policy#quality" },
+      { label: "Quality Assurance", href: "/policy/quality" },
       { label: "Community & Stakeholders", href: "/policy#community" }
     ]
   }

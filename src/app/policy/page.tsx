@@ -7,22 +7,26 @@ const policyCards = [
   {
     id: "sustainability",
     title: "Sustainability",
-    image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
+    href: "#sustainability"
   },
   {
     id: "health-safety-environment",
     title: "Health, Safety & Environment",
-    image: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85",
+    href: "#health-safety-environment"
   },
   {
     id: "quality",
     title: "Quality",
-    image: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?auto=format&fit=crop&w=900&q=85",
+    href: "/policy/quality"
   },
   {
     id: "community",
     title: "Community",
-    image: "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=900&q=85"
+    image: "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=900&q=85",
+    href: "#community"
   }
 ];
 
@@ -79,7 +83,7 @@ export default function PolicyPage() {
               />
               <div className="policy-card-content">
                 <h3>{card.title}</h3>
-                <Link href={`#${card.id}`}>Find out more <span aria-hidden="true">▸</span></Link>
+                <Link href={card.href}>Find out more <span aria-hidden="true">▸</span></Link>
               </div>
             </article>
           ))}
