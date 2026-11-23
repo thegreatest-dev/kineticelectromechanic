@@ -27,11 +27,11 @@ const servicesMenu: MenuSectionData[] = [
   {
     title: "Our services",
     links: [
-      { label: "Air Conditioning Design & Installation", href: "/services" },
-      { label: "Electrical & High Voltage Installation", href: "/services" },
-      { label: "Plumbing Systems Design & Installation", href: "/services" },
-      { label: "Facility Management", href: "/services" },
-      { label: "Mechanical Installation", href: "/services" }
+      { label: "Air Conditioning Design & Installation", href: "/services#air-conditioning" },
+      { label: "Electrical & High Voltage Installation", href: "/services#electrical" },
+      { label: "Plumbing Systems Design & Installation", href: "/services#plumbing" },
+      { label: "Facility Management", href: "/services#facility-management" },
+      { label: "Mechanical Installation", href: "/services#mechanical" }
     ]
   }
 ];
