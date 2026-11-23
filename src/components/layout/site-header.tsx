@@ -59,20 +59,28 @@ const careersMenu: MenuSectionData[] = [
   }
 ];
 
-// Nav items for the mobile panel
-const mobileNavItems = [
-  { label: "Our Company", href: "/about", hasChildren: true },
-  { label: "Services", href: "/services", hasChildren: true },
-  { label: "Policy", href: "/policy", hasChildren: true },
-  { label: "Portfolio", href: "/projects", hasChildren: false },
-  { label: "Careers", href: "/contact", hasChildren: false },
-  { label: "Contact Us", href: "/contact", hasChildren: false }
+interface MobileNavItem {
+  label: string;
+  href: string;
+  hasChevron?: boolean;
+  isExternal?: boolean;
+}
+
+// Nav items for the mobile panel — matches the user's reference design
+const mobileNavItems: MobileNavItem[] = [
+  { label: "Home", href: "/", hasChevron: false },
+  { label: "Our Company", href: "/about", hasChevron: true },
+  { label: "Sustainability", href: "/policy#sustainability", hasChevron: true },
+  { label: "Investors", href: "/about", hasChevron: false },
+  { label: "Newsroom", href: "#news", hasChevron: false, isExternal: true },
+  { label: "Careers", href: "/contact", hasChevron: true },
+  { label: "News", href: "#news", hasChevron: true },
 ];
 
 const mobileUtilityLinks = [
-  { label: "Projects & Portfolio", href: "/projects", icon: "monitor" },
-  { label: "Contact Us", href: "/contact", icon: "envelope" },
-  { label: "Our Operations in Nigeria", href: "/about/identity", icon: "globe" }
+  { label: "Clients websites", href: "#", icon: "monitor" },
+  { label: "Contact", href: "/contact", icon: "envelope" },
+  { label: "Our presence in the world", href: "/about/identity", icon: "globe" },
 ];
 
 export function SiteHeader() {
@@ -102,9 +110,10 @@ export function SiteHeader() {
         <img className="brand-logo" src="/logos/logo1.png" alt="Kinetic Electromechanical" />
       </Link>
 
+      {/* Mobile top-right actions: search + hamburger toggle */}
       <div className="mobile-header-actions">
         <button type="button" className="mobile-search" aria-label="Search">
-          <span aria-hidden="true" />
+          <MobileSearchIcon />
         </button>
         <button
           type="button"
@@ -149,13 +158,13 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile nav panel overlay */}
+      {/* Mobile nav panel drawer (matches reference image) */}
       <div
         id="mobile-nav-panel"
         className={`mobile-nav-panel${menuOpen ? " is-open" : ""}`}
         aria-hidden={!menuOpen}
       >
-        {/* Panel top bar: search + close */}
+        {/* Panel top bar: search + bordered square close button */}
         <div className="mobile-nav-panel-top">
           <button type="button" className="mobile-panel-search" aria-label="Search">
             <MobileSearchIcon />
@@ -170,36 +179,55 @@ export function SiteHeader() {
           </button>
         </div>
 
-        {/* Nav links */}
+        {/* Primary nav links */}
         <nav className="mobile-panel-nav" aria-label="Mobile navigation">
           <ul>
             {mobileNavItems.map((item) => (
               <li key={item.label} className="mobile-panel-nav-item">
-                <Link href={item.href} className="mobile-panel-nav-link" onClick={() => setMenuOpen(false)}>
-                  {item.label}
+                <Link
+                  href={item.href}
+                  className="mobile-panel-nav-link"
+                  onClick={() => setMenuOpen(false)}
+                >
+                  <span>{item.label}</span>
+                  {item.isExternal && (
+                    <span className="mobile-panel-external-icon" aria-hidden="true">
+                      <ExternalLinkIcon />
+                    </span>
+                  )}
                 </Link>
-                {item.hasChildren && (
-                  <span className="mobile-panel-chevron" aria-hidden="true">›</span>
+                {item.hasChevron && (
+                  <span className="mobile-panel-chevron" aria-hidden="true">
+                    <ChevronRightIcon />
+                  </span>
                 )}
               </li>
             ))}
           </ul>
         </nav>
 
-        {/* Utility links */}
+        {/* Utility links matching reference image */}
         <div className="mobile-panel-utility">
           {mobileUtilityLinks.map((link) => (
-            <Link key={link.label} href={link.href} className="mobile-panel-utility-link" onClick={() => setMenuOpen(false)}>
+            <Link
+              key={link.label}
+              href={link.href}
+              className="mobile-panel-utility-link"
+              onClick={() => setMenuOpen(false)}
+            >
               <span className="mobile-panel-utility-icon" aria-hidden="true">
                 {link.icon === "monitor" && <MonitorIcon />}
                 {link.icon === "envelope" && <EnvelopeIcon />}
                 {link.icon === "globe" && <GlobeIcon />}
               </span>
-              {link.label}
+              <span>{link.label}</span>
             </Link>
           ))}
           <div className="mobile-panel-language">
-            <span>Nigeria (EN)</span>
+            <span>English</span>
+            <span className="mobile-panel-chevron" aria-hidden="true">
+              <ChevronRightIcon />
+            </span>
           </div>
         </div>
       </div>
@@ -257,51 +285,67 @@ function MenuLinks({ links }: { links: SubLink[] }) {
   );
 }
 
-// SVG icons for mobile panel
+// SVG icons matching the reference design in red/orange
 function MobileSearchIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="8.5" cy="8.5" r="5.5" stroke="currentColor" strokeWidth="1.75" />
-      <line x1="12.5" y1="12.5" x2="17" y2="17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <circle cx="11" cy="11" r="7" stroke="currentColor" strokeWidth="2.2" />
+      <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
     </svg>
   );
 }
 
 function MobileCloseIcon() {
   return (
-    <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <line x1="3" y1="3" x2="17" y2="17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
-      <line x1="17" y1="3" x2="3" y2="17" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" />
+    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+      <line x1="3" y1="3" x2="15" y2="15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+      <line x1="15" y1="3" x2="3" y2="15" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
+    </svg>
+  );
+}
+
+function ChevronRightIcon() {
+  return (
+    <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
+      <path d="M1.5 1.5L6.5 7L1.5 12.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
+    </svg>
+  );
+}
+
+function ExternalLinkIcon() {
+  return (
+    <svg width="12" height="12" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+      <path d="M4 1.5H12.5V10M12.5 1.5L2 12" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
     </svg>
   );
 }
 
 function MonitorIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1" y="2" width="14" height="10" rx="1.5" stroke="currentColor" strokeWidth="1.4" />
-      <line x1="5" y1="14" x2="11" y2="14" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" />
-      <line x1="8" y1="12" x2="8" y2="14" stroke="currentColor" strokeWidth="1.4" />
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="2" y="3" width="16" height="11" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="6" y1="17" x2="14" y2="17" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      <line x1="10" y1="14" x2="10" y2="17" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
 
 function EnvelopeIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <rect x="1.5" y="3.5" width="13" height="9" rx="1" stroke="currentColor" strokeWidth="1.4" />
-      <polyline points="1.5,4 8,9 14.5,4" stroke="currentColor" strokeWidth="1.4" strokeLinejoin="round" />
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <rect x="2" y="4" width="16" height="12" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+      <polyline points="2.5,5 10,11 17.5,5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
     </svg>
   );
 }
 
 function GlobeIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="1.4" />
-      <ellipse cx="8" cy="8" rx="2.75" ry="6.5" stroke="currentColor" strokeWidth="1.4" />
-      <line x1="1.5" y1="6" x2="14.5" y2="6" stroke="currentColor" strokeWidth="1.4" />
-      <line x1="1.5" y1="10" x2="14.5" y2="10" stroke="currentColor" strokeWidth="1.4" />
+    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.8" />
+      <ellipse cx="10" cy="10" rx="3.5" ry="8" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="2.5" y1="7" x2="17.5" y2="7" stroke="currentColor" strokeWidth="1.8" />
+      <line x1="2.5" y1="13" x2="17.5" y2="13" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
