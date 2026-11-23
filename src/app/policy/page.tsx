@@ -14,7 +14,7 @@ const policyCards = [
     id: "health-safety-environment",
     title: "Health, Safety & Environment",
     image: "https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=900&q=85",
-    href: "#health-safety-environment"
+    href: "/policy/health-safety-environment"
   },
   {
     id: "quality",
