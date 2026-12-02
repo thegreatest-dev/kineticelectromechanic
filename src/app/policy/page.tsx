@@ -5,6 +5,7 @@ import { useRef } from "react";
 import { ScrollRevealArticle } from "@/components/ui/scroll-reveal-article";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 const policyCards = [
   {
@@ -85,11 +86,11 @@ export default function PolicyPage() {
               key={card.title}
               revealDelayMs={index * 80}
             >
-              <div
+              <ImageWithSkeleton
                 className="policy-card-image"
-                role="img"
-                aria-label={card.title}
-                style={{ backgroundImage: `url("${card.image}")` }}
+                alt={card.title}
+                loading="lazy"
+                src={card.image}
               />
               <div className="policy-card-content">
                 <h3>{card.title}</h3>

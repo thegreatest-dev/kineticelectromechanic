@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 export default function IdentityPage() {
   return (
@@ -45,7 +46,12 @@ export default function IdentityPage() {
       <ScrollRevealDivider />
 
       <section className="identity-ethics" aria-labelledby="ethics-title">
-        <div className="identity-ethics-image" role="img" aria-label="Kinetic Electromechanical worker" />
+        <ImageWithSkeleton
+          className="identity-ethics-image"
+          alt="Kinetic Electromechanical worker"
+          loading="lazy"
+          src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85"
+        />
         <div className="identity-ethics-content">
           <h2 id="ethics-title">Our Policy</h2>
           <p>

@@ -44,6 +44,53 @@ main {
   min-height: 100svh;
 }
 
+.image-with-skeleton {
+  background-color: #e8edf2;
+  display: block;
+  overflow: hidden;
+  position: relative;
+}
+
+.image-with-skeleton__img {
+  display: block;
+  height: 100%;
+  inset: 0;
+  object-fit: cover;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 180ms ease;
+  width: 100%;
+}
+
+.image-with-skeleton[data-image-state="loaded"] .image-with-skeleton__img {
+  opacity: 1;
+}
+
+.image-with-skeleton__skeleton {
+  animation: image-skeleton-shimmer 1.3s ease-in-out infinite;
+  background: linear-gradient(90deg, #e8edf2 25%, #f6f7f9 45%, #e8edf2 65%);
+  background-size: 300% 100%;
+  inset: 0;
+  position: absolute;
+}
+
+.image-with-skeleton__error {
+  align-items: center;
+  color: var(--text-muted);
+  display: flex;
+  font-family: var(--font-roboto), sans-serif;
+  font-size: 0.875rem;
+  inset: 0;
+  justify-content: center;
+  position: absolute;
+}
+
+@keyframes image-skeleton-shimmer {
+  to {
+    background-position: -150% 0;
+  }
+}
+
 .about-page {
   background: var(--white);
   min-height: calc(100svh - var(--header-height));
@@ -185,13 +232,15 @@ main {
 .company-card-image {
   aspect-ratio: 670 / 230;
   background-color: var(--navy-700);
-  background-position: center;
-  background-size: cover;
-  transition: transform 400ms ease-out;
+  overflow: hidden;
   width: 100%;
 }
 
-.company-card:hover .company-card-image {
+.company-card-image .image-with-skeleton__img {
+  transition: opacity 180ms ease, transform 400ms ease-out;
+}
+
+.company-card:hover .company-card-image img {
   transform: scale(1.04);
 }
 
@@ -362,7 +411,7 @@ main {
 
 .identity-ethics-image {
   aspect-ratio: 670 / 420;
-  background: url("https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1400&q=85") center / cover;
+  background-color: var(--navy-700);
   border-radius: 1.5rem;
   min-height: 0;
 }
@@ -535,8 +584,7 @@ main {
 
 .policy-card-image {
   aspect-ratio: 16 / 10;
-  background-position: center;
-  background-size: cover;
+  background-color: var(--navy-700);
   width: 100%;
 }
 
@@ -828,8 +876,7 @@ main {
 
 .service-row-image {
   aspect-ratio: 670 / 420;
-  background-position: center;
-  background-size: cover;
+  background-color: var(--navy-700);
   border-radius: 1.25rem;
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
   min-height: 0;
@@ -2253,9 +2300,6 @@ button {
 
 .featured-service-image {
   background-color: var(--navy-700);
-  background-image: url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=85");
-  background-position: center;
-  background-size: cover;
   border-radius: 0.2rem;
   min-height: clamp(15rem, 29vw, 26rem);
 }
@@ -3373,10 +3417,14 @@ button {
     transform: none;
     transition: none;
   }
-  .company-card-image,
-  .company-card:hover .company-card-image {
-    transform: none;
+  .image-with-skeleton__img {
     transition: none;
+  }
+  .image-with-skeleton__skeleton {
+    animation: none;
+  }
+  .company-card:hover .company-card-image img {
+    transform: none;
   }
   .hero-button:hover,
   .about-actions a:hover,

@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { useState } from "react";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 const services = [
   {
@@ -57,11 +58,12 @@ export function CoreServicesSection() {
         </nav>
         <article className="featured-service">
           <p className="featured-label">Featured</p>
-          <div
+          <ImageWithSkeleton
             className="featured-service-image"
-            role="img"
-            aria-label={service.name}
-            style={{ backgroundImage: `url("${service.image}")` }}
+            alt={service.name}
+            key={service.image}
+            loading="eager"
+            src={service.image}
           />
           <h3>{service.name}</h3>
           <p>{service.description}</p>

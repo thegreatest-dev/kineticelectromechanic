@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ScrollRevealArticle } from "@/components/ui/scroll-reveal-article";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 const companyCards = [
   {
@@ -50,11 +51,11 @@ export default function AboutPage() {
             key={card.title}
             revealDelayMs={index * 80}
           >
-            <div
+            <ImageWithSkeleton
               className="company-card-image"
-              role="img"
-              aria-label={card.title}
-              style={{ backgroundImage: `url("${card.image}")` }}
+              alt={card.title}
+              loading="lazy"
+              src={card.image}
             />
             <div className="company-card-content">
               <h2>{card.title}</h2>

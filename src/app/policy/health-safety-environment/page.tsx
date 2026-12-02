@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useRef } from "react";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 const relatedPolicies = [
   {
@@ -103,11 +104,11 @@ export default function HealthSafetyEnvironmentPage() {
         <div className="policy-card-track" ref={cardTrackRef}>
           {relatedPolicies.map((card) => (
             <article className="policy-card" id={card.id} key={card.title}>
-              <div
+              <ImageWithSkeleton
                 className="policy-card-image"
-                role="img"
-                aria-label={card.title}
-                style={{ backgroundImage: `url("${card.image}")` }}
+                alt={card.title}
+                loading="lazy"
+                src={card.image}
               />
               <div className="policy-card-content">
                 <h3>{card.title}</h3>

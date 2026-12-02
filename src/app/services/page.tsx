@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 
 const servicesList = [
   {
@@ -70,11 +71,11 @@ export default function ServicesPage() {
         <div className="services-cards-list">
           {servicesList.map((service) => (
             <article className="service-row-card" id={service.id} key={service.id}>
-              <div
+              <ImageWithSkeleton
                 className="service-row-image"
-                role="img"
-                aria-label={service.name}
-                style={{ backgroundImage: `url("${service.image}")` }}
+                alt={service.name}
+                loading="lazy"
+                src={service.image}
               />
               <div className="service-row-content">
                 <h3>{service.name}</h3>
