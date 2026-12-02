@@ -2,13 +2,16 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { ScrollRevealArticle } from "@/components/ui/scroll-reveal-article";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
 
 const policyCards = [
   {
     id: "sustainability",
     title: "Sustainability",
     image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
-    href: "#sustainability"
+    href: "/policy/sustainability"
   },
   {
     id: "health-safety-environment",
@@ -50,7 +53,7 @@ export default function PolicyPage() {
 
       <section className="policy-hero" aria-labelledby="policy-title">
         <div className="policy-hero-title">
-          <h1 id="policy-title">Our Ethics Policy</h1>
+          <AnimatedHeading id="policy-title">Our Ethics Policy</AnimatedHeading>
         </div>
       </section>
 
@@ -70,11 +73,18 @@ export default function PolicyPage() {
         </p>
       </div>
 
+      <ScrollRevealDivider />
+
       <section className="policy-more" aria-labelledby="policy-more-title">
         <h2 id="policy-more-title">More</h2>
         <div className="policy-card-track" ref={cardTrackRef}>
-          {policyCards.map((card) => (
-            <article className="policy-card" id={card.id} key={card.title}>
+          {policyCards.map((card, index) => (
+            <ScrollRevealArticle
+              className="policy-card"
+              id={card.id}
+              key={card.title}
+              revealDelayMs={index * 80}
+            >
               <div
                 className="policy-card-image"
                 role="img"
@@ -85,7 +95,7 @@ export default function PolicyPage() {
                 <h3>{card.title}</h3>
                 <Link href={card.href}>Find out more <span aria-hidden="true">▸</span></Link>
               </div>
-            </article>
+            </ScrollRevealArticle>
           ))}
         </div>
         <div className="policy-slider-controls">

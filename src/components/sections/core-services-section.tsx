@@ -12,7 +12,8 @@ const services = [
   {
     name: "Electrical & High Voltage Installation",
     description: "Kinetic prides itself on being at the forefront of the design and installation of MV, LV, ELV and instrumentation systems. Our expert design, installation and service team evaluates, plans and executes projects tailored to each client’s needs. We focus on delivering value and reliable electrical equipment manufactured by leading companies.",
-    image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=85"
+    image: "https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=1600&q=85",
+    href: "/services/electrical-installation"
   },
   {
     name: "Plumbing Systems Design & Installation",
@@ -64,7 +65,7 @@ export function CoreServicesSection() {
           />
           <h3>{service.name}</h3>
           <p>{service.description}</p>
-          <Link className="service-link" href="/services">
+          <Link className="service-link" href={service.href ?? "/services"}>
             Learn more
             <img src="/icons/arrow1.png" alt="" aria-hidden="true" />
           </Link>

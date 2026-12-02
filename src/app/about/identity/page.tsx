@@ -1,4 +1,6 @@
 import Link from "next/link";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
 
 export default function IdentityPage() {
   return (
@@ -13,7 +15,7 @@ export default function IdentityPage() {
 
       <section className="identity-hero" aria-labelledby="identity-title">
         <div className="identity-hero-title">
-          <h1 id="identity-title">Our Identity</h1>
+          <AnimatedHeading id="identity-title">Our Identity</AnimatedHeading>
         </div>
       </section>
 
@@ -39,6 +41,8 @@ export default function IdentityPage() {
           compliance in all our services engagements.
         </p>
       </div>
+
+      <ScrollRevealDivider />
 
       <section className="identity-ethics" aria-labelledby="ethics-title">
         <div className="identity-ethics-image" role="img" aria-label="Kinetic Electromechanical worker" />

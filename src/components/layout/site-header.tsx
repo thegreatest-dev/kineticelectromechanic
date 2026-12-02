@@ -28,10 +28,10 @@ const servicesMenu: MenuSectionData[] = [
     title: "Our services",
     links: [
       { label: "Air Conditioning Design & Installation", href: "/services#air-conditioning" },
-      { label: "Electrical & High Voltage Installation", href: "/services#electrical" },
+      { label: "Electrical & High Voltage Installation", href: "/services/electrical-installation" },
       { label: "Plumbing Systems Design & Installation", href: "/services#plumbing" },
       { label: "Facility Management", href: "/services#facility-management" },
-      { label: "Mechanical Installation", href: "/services#mechanical" }
+      { label: "Mechanical Installation", href: "/services/mechanical-installation" }
     ]
   }
 ];
@@ -40,10 +40,9 @@ const policyMenu: MenuSectionData[] = [
   {
     title: "Our policy",
     links: [
-      { label: "Sustainability", href: "/policy#sustainability" },
+      { label: "Sustainability", href: "/policy/sustainability" },
       { label: "Health, Safety & Environment", href: "/policy/health-safety-environment" },
-      { label: "Quality Assurance", href: "/policy/quality" },
-      { label: "Community & Stakeholders", href: "/policy#community" }
+      { label: "Quality Assurance", href: "/policy/quality" }
     ]
   }
 ];

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ScrollRevealArticle } from "@/components/ui/scroll-reveal-article";
 
 const companyCards = [
   {
@@ -43,8 +44,12 @@ export default function AboutPage() {
       </section>
 
       <section className="company-cards" id="about-overview" aria-label="About our company">
-        {companyCards.map((card) => (
-          <article className="company-card" key={card.title}>
+        {companyCards.map((card, index) => (
+          <ScrollRevealArticle
+            className="company-card"
+            key={card.title}
+            revealDelayMs={index * 80}
+          >
             <div
               className="company-card-image"
               role="img"
@@ -56,7 +61,7 @@ export default function AboutPage() {
               <p>{card.description}</p>
               <Link href="/about/identity">Find out more <span aria-hidden="true">▸</span></Link>
             </div>
-          </article>
+          </ScrollRevealArticle>
         ))}
       </section>
 

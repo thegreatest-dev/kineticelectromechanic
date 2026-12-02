@@ -16,15 +16,15 @@ const quickLinks: FooterLinkItem[] = [
 
 const coreServices: FooterLinkItem[] = [
   { label: "Air Conditioning Design & Installation", href: "/services#air-conditioning" },
-  { label: "Electrical & High Voltage Installation", href: "/services#electrical" },
+  { label: "Electrical & High Voltage Installation", href: "/services/electrical-installation" },
   { label: "Plumbing Systems & Fire Fighting", href: "/services#plumbing" },
   { label: "Facility Management", href: "/services#facility-management" },
-  { label: "Mechanical Installation", href: "/services#mechanical" }
+  { label: "Mechanical Installation", href: "/services/mechanical-installation" }
 ];
 
 const specialistServices: FooterLinkItem[] = [
   { label: "HVAC & VRF Systems", href: "/services#air-conditioning" },
-  { label: "MV, LV & ELV Infrastructure", href: "/services#electrical" },
+  { label: "MV, LV & ELV Infrastructure", href: "/services/electrical-installation" },
   { label: "Fire Protection & Pump Stations", href: "/services#plumbing" },
   { label: "Value Engineering & Audits", href: "/about/identity" },
   { label: "Commercial Facility Maintenance", href: "/services#facility-management" }

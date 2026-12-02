@@ -2,6 +2,8 @@
 
 import Link from "next/link";
 import { useRef } from "react";
+import { AnimatedHeading } from "@/components/ui/animated-heading";
+import { ScrollRevealDivider } from "@/components/ui/scroll-reveal-divider";
 
 const relatedPolicies = [
   {
@@ -20,7 +22,7 @@ const relatedPolicies = [
     id: "sustainability",
     title: "Sustainability",
     image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
-    href: "/policy#sustainability"
+    href: "/policy/sustainability"
   },
   {
     id: "community",
@@ -52,7 +54,7 @@ export default function HealthSafetyEnvironmentPage() {
 
       <section className="hse-hero" aria-labelledby="hse-title">
         <div className="hse-hero-title">
-          <h1 id="hse-title">Health, Safety &amp; Environment</h1>
+          <AnimatedHeading id="hse-title">Health, Safety &amp; Environment</AnimatedHeading>
         </div>
       </section>
 
@@ -93,6 +95,8 @@ export default function HealthSafetyEnvironmentPage() {
           operations.
         </p>
       </article>
+
+      <ScrollRevealDivider />
 
       <section className="policy-more" aria-labelledby="related-policies-title">
         <h2 id="related-policies-title">More Policies</h2>
