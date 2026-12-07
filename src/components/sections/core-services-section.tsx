@@ -69,7 +69,7 @@ export function CoreServicesSection() {
           <p>{service.description}</p>
           <Link className="service-link" href={service.href ?? "/services"}>
             Learn more
-            <img src="/icons/arrow1.png" alt="" aria-hidden="true" />
+            <img src="/icons/arrow.png" alt="" aria-hidden="true" />
           </Link>
         </article>
       </div>

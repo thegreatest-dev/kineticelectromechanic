@@ -64,10 +64,11 @@ interface MobileNavItem {
   hasChevron?: boolean;
 }
 
+
 interface MobileUtilityLink {
   label: string;
   href: string;
-  icon: "phone" | "envelope" | "globe";
+  icon: "phone" | "mail" | "laptop";
   isExternal?: boolean;
 }
 
@@ -84,13 +85,14 @@ const mobileNavItems: MobileNavItem[] = [
 
 const mobileUtilityLinks: MobileUtilityLink[] = [
   { label: "+234 803 545 7405", href: "tel:+2348035457405", icon: "phone", isExternal: true },
-  { label: "info@kineticelectromechanic.com", href: "mailto:info@kineticelectromechanic.com", icon: "envelope", isExternal: true },
-  { label: "Port Harcourt, Nigeria", href: "/about/identity", icon: "globe" }
+  { label: "info@kineticelectromechanic.com", href: "mailto:info@kineticelectromechanic.com", icon: "mail", isExternal: true },
+  { label: "Clients websites", href: "/", icon: "laptop" }
 ];
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [desktopMenuDismissed, setDesktopMenuDismissed] = useState(false);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);
@@ -136,25 +138,31 @@ export function SiteHeader() {
 
       {/* Desktop nav */}
       <div className="header-content">
-        <nav className="main-nav" id="primary-navigation" aria-label="Main navigation">
-          <div className="company-nav-item">
+        <nav
+          className={`main-nav${desktopMenuDismissed ? " is-dismissed" : ""}`}
+          id="primary-navigation"
+          aria-label="Main navigation"
+          onClick={() => setDesktopMenuDismissed(true)}
+          onFocusCapture={() => setDesktopMenuDismissed(false)}
+          onPointerLeave={() => setDesktopMenuDismissed(false)}
+        >
+          <div className="company-nav-item" onPointerEnter={() => setDesktopMenuDismissed(false)}>
             <Link href="/about" className="company-nav-link">Our Company</Link>
             <MegaMenu sections={companyMenu} />
           </div>
-          <div className="company-nav-item">
+          <div className="company-nav-item" onPointerEnter={() => setDesktopMenuDismissed(false)}>
             <Link href="/services" className="company-nav-link">Services</Link>
             <MegaMenu sections={servicesMenu} />
           </div>
-          <div className="company-nav-item">
+          <div className="company-nav-item" onPointerEnter={() => setDesktopMenuDismissed(false)}>
             <Link href="/policy" className="company-nav-link">Policy</Link>
             <MegaMenu sections={policyMenu} />
           </div>
           <Link href="/projects">Portfolio</Link>
-          <div className="company-nav-item">
+          <div className="company-nav-item" onPointerEnter={() => setDesktopMenuDismissed(false)}>
             <Link href="/contact" className="company-nav-link">Careers</Link>
             <MegaMenu sections={careersMenu} />
           </div>
-          <Link href="/contact">Contact</Link>
         </nav>
         <div className="utility-nav">
           <Link className="client-link" href="/contact">
@@ -207,18 +215,21 @@ export function SiteHeader() {
         </nav>
 
         {/* Clean, authentic utility section */}
+        {/* Utility section with actual icon files */}
         <div className="mobile-panel-utility">
-          {mobileUtilityLinks.map((link) =>
-            link.isExternal ? (
+          {mobileUtilityLinks.map((link) => {
+            const iconSrc =
+              link.icon === "phone"   ? "/icons/phone.png" :
+              link.icon === "mail"    ? "/icons/mail.png" :
+                                        "/icons/laptop.png";
+            return link.isExternal ? (
               <a
                 key={link.label}
                 href={link.href}
                 className="mobile-panel-utility-link"
               >
                 <span className="mobile-panel-utility-icon" aria-hidden="true">
-                  {link.icon === "phone" && <PhoneOutlineIcon />}
-                  {link.icon === "envelope" && <EnvelopeIcon />}
-                  {link.icon === "globe" && <GlobeIcon />}
+                  <img src={iconSrc} alt="" />
                 </span>
                 <span>{link.label}</span>
               </a>
@@ -230,14 +241,12 @@ export function SiteHeader() {
                 onClick={() => setMenuOpen(false)}
               >
                 <span className="mobile-panel-utility-icon" aria-hidden="true">
-                  {link.icon === "phone" && <PhoneOutlineIcon />}
-                  {link.icon === "envelope" && <EnvelopeIcon />}
-                  {link.icon === "globe" && <GlobeIcon />}
+                  <img src={iconSrc} alt="" />
                 </span>
                 <span>{link.label}</span>
               </Link>
-            )
-          )}
+            );
+          })}
           <div className="mobile-panel-language">
             <span>Nigeria (EN)</span>
             <span className="mobile-panel-chevron" aria-hidden="true">
@@ -323,34 +332,6 @@ function ChevronRightIcon() {
   return (
     <svg width="8" height="14" viewBox="0 0 8 14" fill="none" aria-hidden="true">
       <path d="M1.5 1.5L6.5 7L1.5 12.5" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function PhoneOutlineIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <path d="M3.5 3h3l1.8 4.2-1.8 1.8c1.3 2.7 3.2 4.6 5.9 5.9l1.8-1.8 4.2 1.8v3c0 0.8-.7 1.5-1.5 1.5C8.8 19.4 1 11.6 1.4 3.5c0-.8.7-1.5 1.5-1.5h.6Z" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
-function EnvelopeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <rect x="2" y="4" width="16" height="12" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
-      <polyline points="2.5,5 10,11 17.5,5" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" strokeLinecap="round" />
-    </svg>
-  );
-}
-
-function GlobeIcon() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-      <circle cx="10" cy="10" r="8" stroke="currentColor" strokeWidth="1.8" />
-      <ellipse cx="10" cy="10" rx="3.5" ry="8" stroke="currentColor" strokeWidth="1.8" />
-      <line x1="2.5" y1="7" x2="17.5" y2="7" stroke="currentColor" strokeWidth="1.8" />
-      <line x1="2.5" y1="13" x2="17.5" y2="13" stroke="currentColor" strokeWidth="1.8" />
     </svg>
   );
 }
