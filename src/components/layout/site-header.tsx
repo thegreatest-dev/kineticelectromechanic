@@ -59,9 +59,10 @@ const careersMenu: MenuSectionData[] = [
 ];
 
 interface MobileNavItem {
+  id: string;
   label: string;
   href: string;
-  hasChevron?: boolean;
+  children?: SubLink[];
 }
 
 
@@ -72,15 +73,14 @@ interface MobileUtilityLink {
   isExternal?: boolean;
 }
 
-// Clean, verified menu links strictly matching the project's actual routes
 const mobileNavItems: MobileNavItem[] = [
-  { label: "Home", href: "/", hasChevron: false },
-  { label: "Our Company", href: "/about", hasChevron: true },
-  { label: "Our Identity", href: "/about/identity", hasChevron: true },
-  { label: "Services", href: "/services", hasChevron: true },
-  { label: "Policy", href: "/policy", hasChevron: true },
-  { label: "Portfolio", href: "/projects", hasChevron: true },
-  { label: "Contact Us", href: "/contact", hasChevron: false }
+  { id: "home", label: "Home", href: "/" },
+  { id: "company", label: "Our Company", href: "/about", children: companyMenu[0].links },
+  { id: "services", label: "Services", href: "/services", children: servicesMenu[0].links },
+  { id: "policy", label: "Policy", href: "/policy", children: policyMenu[0].links },
+  { id: "portfolio", label: "Portfolio", href: "/projects" },
+  { id: "careers", label: "Careers", href: "/contact", children: careersMenu[0].links },
+  { id: "contact", label: "Contact Us", href: "/contact" }
 ];
 
 const mobileUtilityLinks: MobileUtilityLink[] = [
@@ -92,6 +92,7 @@ const mobileUtilityLinks: MobileUtilityLink[] = [
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [expandedMobileItem, setExpandedMobileItem] = useState<string | null>(null);
   const [desktopMenuDismissed, setDesktopMenuDismissed] = useState(false);
 
   useEffect(() => {
@@ -109,6 +110,10 @@ export function SiteHeader() {
       document.body.style.overflow = "";
     }
     return () => { document.body.style.overflow = ""; };
+  }, [menuOpen]);
+
+  useEffect(() => {
+    if (!menuOpen) setExpandedMobileItem(null);
   }, [menuOpen]);
 
   return (
@@ -195,22 +200,49 @@ export function SiteHeader() {
         {/* Primary nav links — only valid routes */}
         <nav className="mobile-panel-nav" aria-label="Mobile navigation">
           <ul>
-            {mobileNavItems.map((item) => (
-              <li key={item.label} className="mobile-panel-nav-item">
-                <Link
-                  href={item.href}
-                  className="mobile-panel-nav-link"
-                  onClick={() => setMenuOpen(false)}
-                >
-                  <span>{item.label}</span>
-                </Link>
-                {item.hasChevron && (
-                  <span className="mobile-panel-chevron" aria-hidden="true">
-                    <ChevronRightIcon />
-                  </span>
-                )}
-              </li>
-            ))}
+            {mobileNavItems.map((item) => {
+              const isExpanded = expandedMobileItem === item.id;
+              const submenuId = `mobile-submenu-${item.id}`;
+
+              return (
+                <li key={item.id} className="mobile-panel-nav-item">
+                  <div className="mobile-panel-nav-row">
+                    <Link
+                      href={item.href}
+                      className="mobile-panel-nav-link"
+                      onClick={() => setMenuOpen(false)}
+                    >
+                      <span>{item.label}</span>
+                    </Link>
+                    {item.children && (
+                      <button
+                        type="button"
+                        className="mobile-panel-chevron-toggle"
+                        aria-label={`${isExpanded ? "Collapse" : "Expand"} ${item.label} menu`}
+                        aria-expanded={isExpanded}
+                        aria-controls={submenuId}
+                        onClick={() => setExpandedMobileItem(isExpanded ? null : item.id)}
+                      >
+                        <span className="mobile-panel-chevron" aria-hidden="true">
+                          <ChevronRightIcon />
+                        </span>
+                      </button>
+                    )}
+                  </div>
+                  {item.children && (
+                    <ul id={submenuId} className="mobile-panel-subnav" hidden={!isExpanded}>
+                      {item.children.map((child) => (
+                        <li key={child.label}>
+                          <Link href={child.href} onClick={() => setMenuOpen(false)}>
+                            {child.label}
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
 
