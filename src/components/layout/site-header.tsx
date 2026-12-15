@@ -25,13 +25,28 @@ const companyMenu: MenuSectionData[] = [
 
 const servicesMenu: MenuSectionData[] = [
   {
-    title: "Our services",
+    title: "Building Services",
     links: [
       { label: "Air Conditioning Design & Installation", href: "/services#air-conditioning" },
       { label: "Electrical & High Voltage Installation", href: "/services/electrical-installation" },
-      { label: "Plumbing Systems Design & Installation", href: "/services#plumbing" },
+      { label: "Plumbing Systems Design & Installation", href: "/services/plumbing-installation" },
       { label: "Facility Management", href: "/services#facility-management" },
       { label: "Mechanical Installation", href: "/services/mechanical-installation" }
+    ]
+  },
+  {
+    title: "Industrial & Plant Services",
+    links: [
+      { label: "Instrumentation Services", href: "/services" },
+      { label: "Industrial Maintenance and Plant Services", href: "/services" },
+      { label: "Fabrication and Structural Works", href: "/services" }
+    ]
+  },
+  {
+    title: "Construction & EPC",
+    links: [
+      { label: "Civil Construction and MEP Works", href: "/services" },
+      { label: "Engineering, Procurement and Construction (EPC)", href: "/services" }
     ]
   }
 ];
@@ -40,7 +55,7 @@ const policyMenu: MenuSectionData[] = [
   {
     title: "Our policy",
     links: [
-      { label: "Sustainability", href: "/policy/sustainability" },
+      { label: "Environmental Policy", href: "/policy/environmental-policy" },
       { label: "Health, Safety & Environment", href: "/policy/health-safety-environment" },
       { label: "Quality Assurance", href: "/policy/quality" }
     ]
@@ -76,7 +91,7 @@ interface MobileUtilityLink {
 const mobileNavItems: MobileNavItem[] = [
   { id: "home", label: "Home", href: "/" },
   { id: "company", label: "Our Company", href: "/about", children: companyMenu[0].links },
-  { id: "services", label: "Services", href: "/services", children: servicesMenu[0].links },
+  { id: "services", label: "Services", href: "/services", children: servicesMenu.flatMap((section) => section.links) },
   { id: "policy", label: "Policy", href: "/policy", children: policyMenu[0].links },
   { id: "portfolio", label: "Portfolio", href: "/projects" },
   { id: "careers", label: "Careers", href: "/contact", children: careersMenu[0].links },

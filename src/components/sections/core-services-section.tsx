@@ -19,7 +19,8 @@ const services = [
   {
     name: "Plumbing Systems Design & Installation",
     description: "Plumbing design and installation, including firefighting pump systems for safer buildings.",
-    image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1600&q=85"
+    image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1600&q=85",
+    href: "/services/plumbing-installation"
   },
   {
     name: "Facility Management",

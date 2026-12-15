@@ -14,10 +14,10 @@ const relatedPolicies = [
     href: "/policy"
   },
   {
-    id: "sustainability",
-    title: "Sustainability",
+    id: "environmental-policy",
+    title: "Environmental Policy",
     image: "https://images.unsplash.com/photo-1500534623283-312aade485b7?auto=format&fit=crop&w=900&q=85",
-    href: "/policy/sustainability"
+    href: "/policy/environmental-policy"
   },
   {
     id: "health-safety-environment",

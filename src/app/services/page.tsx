@@ -22,7 +22,8 @@ const servicesList = [
     name: "Plumbing Systems Design & Installation",
     description:
       "Plumbing design and installation, including firefighting pump systems for safer buildings. We provide comprehensive water distribution, drainage, sanitary reticulation, water treatment, and borehole infrastructure for commercial and residential developments.",
-    image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85"
+    image: "https://images.unsplash.com/photo-1585704032915-c3400ca199e7?auto=format&fit=crop&w=1200&q=85",
+    href: "/services/plumbing-installation"
   },
   {
     id: "facility-management",
