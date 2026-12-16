@@ -1,6 +1,6 @@
-# Kinetic Electromechanical Website
+# Kinetic Electromechanic Website
 
-The official company website for **Kinetic Electromechanical**, showcasing the company's services and a gallery of previous and ongoing projects. Built with Next.js and plain CSS, with project content and images managed through a headless CMS so the team can update the site without touching code.
+The official company website for **Kinetic Electromechanic**, showcasing the company's services and a gallery of previous and ongoing projects. Built with Next.js and plain CSS, with project content and images managed through a headless CMS so the team can update the site without touching code.
 
 ---
 
