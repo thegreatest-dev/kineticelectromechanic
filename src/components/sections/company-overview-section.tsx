@@ -68,7 +68,7 @@ export function CompanyOverviewSection() {
       <div className="overview-content">
         <div className="overview-intro">
           <h2 id="overview-title">
-            Kinetic Electromechanical is a premier Nigerian building services engineering
+            Kinetic Electromechanic is a premier Nigerian building services engineering
             company delivering dependable MEP solutions.
           </h2>
           <p>

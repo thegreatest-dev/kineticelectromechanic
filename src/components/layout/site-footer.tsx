@@ -60,7 +60,7 @@ export function SiteFooter() {
         <FooterLinks title="Specialist Solutions" links={specialistServices} />
       </div>
       <div className="footer-bottom">
-        <p>© 2026 Kinetic Electromechanical. All rights reserved.</p>
+        <p>© 2026 Kinetic Electromechanic. All rights reserved.</p>
       </div>
     </footer>
   );

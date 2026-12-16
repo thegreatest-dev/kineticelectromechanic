@@ -1377,17 +1377,29 @@ button {
 
 .hero-image {
   background-color: var(--navy-900);
-  background-image: url("https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1600&q=85");
+  min-height: 100svh;
+  overflow: hidden;
+  position: relative;
+}
+
+.hero-slide {
   background-position: center;
   background-size: cover;
-  min-height: 100svh;
-  position: relative;
+  inset: 0;
+  opacity: 0;
+  position: absolute;
+  transition: opacity 700ms ease;
+}
+
+.hero-slide.is-active {
+  opacity: 1;
 }
 
 .image-overlay {
   background: linear-gradient(90deg, color-mix(in srgb, var(--navy-900) 12%, transparent), transparent 60%);
   inset: 0;
   position: absolute;
+  z-index: 1;
 }
 
 .hero-copy {
@@ -1457,15 +1469,25 @@ button {
   .hero-title-line {
     animation: none;
   }
+
+  .hero-slide {
+    transition: none;
+  }
+
+  .hero-progress span {
+    animation: none;
+  }
 }
 
-.environmental-page {
+.environmental-page,
+.human-rights-page {
   background: var(--white);
   min-height: calc(100svh - var(--header-height));
   padding: clamp(2rem, 4vw, 4rem) clamp(1.5rem, 7vw, 8rem) 4rem;
 }
 
-.environmental-hero {
+.environmental-hero,
+.human-rights-hero {
   align-items: center;
   aspect-ratio: 2000 / 600;
   background:
@@ -1476,7 +1498,8 @@ button {
   padding: clamp(2rem, 5.5vw, 6rem);
 }
 
-.environmental-hero h1 {
+.environmental-hero h1,
+.human-rights-hero h1 {
   color: var(--white);
   font-family: var(--font-nunito), sans-serif;
   font-size: clamp(2.5rem, 4vw, 4.5rem);
@@ -1486,7 +1509,8 @@ button {
   max-width: 10ch;
 }
 
-.environmental-content {
+.environmental-content,
+.human-rights-content {
   color: #27313d;
   font-family: var(--font-roboto), sans-serif;
   font-size: clamp(1rem, 1.1vw, 1.125rem);
@@ -1496,20 +1520,24 @@ button {
   max-width: 80rem;
 }
 
-.environmental-content p {
+.environmental-content p,
+.human-rights-content p {
   margin: 0 0 1.35rem;
 }
 
-.environmental-content strong {
+.environmental-content strong,
+.human-rights-content strong {
   color: var(--navy-800);
   font-weight: 700;
 }
 
-.environmental-commitments {
+.environmental-commitments,
+.human-rights-commitments {
   margin: 2rem 0;
 }
 
-.environmental-commitments h2 {
+.environmental-commitments h2,
+.human-rights-commitments h2 {
   color: var(--navy-700);
   font-family: var(--font-nunito), sans-serif;
   font-size: clamp(1.4rem, 2.2vw, 1.8rem);
@@ -1517,7 +1545,8 @@ button {
   margin: 0 0 1.25rem;
 }
 
-.environmental-commitments ul {
+.environmental-commitments ul,
+.human-rights-commitments {
   display: grid;
   gap: 0.75rem;
   list-style: none;
@@ -1525,17 +1554,11 @@ button {
   padding: 0;
 }
 
-.environmental-commitments li {
+.environmental-commitments li,
+.human-rights-commitments li {
   background: var(--bg);
   border-left: 3px solid var(--orange-500);
   padding: 1rem 1.25rem;
-}
-
-.environmental-back-link {
-  color: var(--blue-700);
-  display: inline-block;
-  font-size: 0.95rem;
-  margin-top: 0.4rem;
 }
 
 .site-breadcrumb {
@@ -1983,12 +2006,14 @@ button {
 }
 
 @media (max-width: 800px) {
-  .environmental-page {
+  .environmental-page,
+  .human-rights-page {
     padding-left: 0.75rem;
     padding-right: 0.75rem;
   }
 
-  .environmental-hero {
+  .environmental-hero,
+  .human-rights-hero {
     aspect-ratio: 1.15;
     margin-left: -0.75rem;
     margin-right: -0.75rem;
@@ -1996,11 +2021,13 @@ button {
     padding: 1.5rem;
   }
 
-  .environmental-hero h1 {
+  .environmental-hero h1,
+  .human-rights-hero h1 {
     font-size: clamp(2.5rem, 9vw, 3.5rem);
   }
 
-  .environmental-content {
+  .environmental-content,
+  .human-rights-content {
     font-size: 1rem;
     margin-top: 1.5rem;
   }
@@ -2212,6 +2239,10 @@ button {
   background: linear-gradient(135deg, #d6e0e8, #9eacb8);
 }
 
+.portfolio-card .image-with-skeleton__img {
+  transition: filter 240ms ease, transform 240ms ease;
+}
+
 .portfolio-card::after {
   background: linear-gradient(to top, rgba(14, 25, 32, 0.82), rgba(14, 25, 32, 0.12) 68%, transparent);
   content: "";
@@ -2258,6 +2289,12 @@ button {
 .portfolio-card:hover::after,
 .portfolio-card:focus-visible::after {
   opacity: 0.75;
+}
+
+.portfolio-card:hover .image-with-skeleton__img,
+.portfolio-card:focus-visible .image-with-skeleton__img {
+  filter: blur(2px);
+  transform: scale(1.07);
 }
 
 .portfolio-empty-state {
@@ -2581,7 +2618,20 @@ button {
   background: var(--blue-500);
   display: block;
   height: 100%;
-  width: 28%;
+  transform: scaleX(0);
+  transform-origin: left;
+  width: 100%;
+  animation: hero-progress-fill 6s linear forwards;
+}
+
+.hero-progress.is-paused span {
+  animation-play-state: paused;
+}
+
+@keyframes hero-progress-fill {
+  to {
+    transform: scaleX(1);
+  }
 }
 
 .company-overview {
@@ -4309,6 +4359,11 @@ button {
   }
   .image-with-skeleton__img {
     transition: none;
+  }
+  .portfolio-card:hover .image-with-skeleton__img,
+  .portfolio-card:focus-visible .image-with-skeleton__img {
+    filter: none;
+    transform: none;
   }
   .image-with-skeleton__skeleton {
     animation: none;

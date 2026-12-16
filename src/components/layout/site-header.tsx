@@ -57,7 +57,8 @@ const policyMenu: MenuSectionData[] = [
     links: [
       { label: "Environmental Policy", href: "/policy/environmental-policy" },
       { label: "Health, Safety & Environment", href: "/policy/health-safety-environment" },
-      { label: "Quality Assurance", href: "/policy/quality" }
+      { label: "Quality Assurance", href: "/policy/quality" },
+      { label: "Human Rights Policy", href: "/policy/human-rights" }
     ]
   }
 ];
@@ -133,8 +134,8 @@ export function SiteHeader() {
 
   return (
     <header className={`site-header${scrolled ? " scrolled" : ""}${menuOpen ? " menu-open" : ""}`}>
-      <Link className="brand" href="/" aria-label="Kinetic Electromechanical home">
-        <img className="brand-logo" src="/logos/logo1.png" alt="Kinetic Electromechanical" />
+      <Link className="brand" href="/" aria-label="Kinetic Electromechanic home">
+        <img className="brand-logo" src="/logos/logo1.png" alt="Kinetic Electromechanic" />
       </Link>
 
       {/* Mobile top-right actions: search + hamburger toggle */}

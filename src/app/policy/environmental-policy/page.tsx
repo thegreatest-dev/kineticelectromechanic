@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { AnimatedHeading } from "@/components/ui/animated-heading";
 import { SiteBreadcrumbs } from "@/components/ui/site-breadcrumbs";
+import { RelatedPolicyCards } from "@/components/sections/related-policy-cards";
 
 const environmentalCommitments = [
   {
@@ -89,11 +89,8 @@ export default function EnvironmentalPolicyPage() {
           <strong>KINETIC ELECTROMECHANIC NIG. LTD.</strong> aims to create a sustainable future for
           our company, our stakeholders, and the planet.
         </p>
-
-        <Link className="environmental-back-link" href="/policy">
-          Back to Our Policy
-        </Link>
       </article>
+      <RelatedPolicyCards currentPolicy="environmental-policy" />
     </main>
   );
 }

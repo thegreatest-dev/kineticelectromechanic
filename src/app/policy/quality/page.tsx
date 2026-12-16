@@ -26,10 +26,10 @@ const relatedPolicies = [
     href: "/policy/health-safety-environment"
   },
   {
-    id: "community",
-    title: "Community",
+    id: "human-rights",
+    title: "Human Rights Policy",
     image: "https://images.unsplash.com/photo-1504159506876-f8338247a14a?auto=format&fit=crop&w=900&q=85",
-    href: "/policy#community"
+    href: "/policy/human-rights"
   }
 ];
 
