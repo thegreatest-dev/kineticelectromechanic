@@ -10,13 +10,13 @@ export default async function HomePage() {
   const plumbingProject = projects.find(
     (project) => project.slug === "plumbing-systems-design-and-installation"
   );
-  const plumbingFireImage = plumbingProject?.gallery?.find(
-    (image) => image.caption === "Fire Fighting System" && image.asset?.url
+  const plumbingGalleryImage = plumbingProject?.gallery?.find(
+    (image) => image.asset?.url
   );
   const heroSlides = [
     { project: ncdmbProject, image: ncdmbProject?.coverImage },
     { project: plumbingProject, image: plumbingProject?.coverImage },
-    { project: plumbingProject, image: plumbingFireImage }
+    { project: plumbingProject, image: plumbingGalleryImage }
   ].flatMap(({ project, image }) => {
     const src = image?.asset?.url;
     return project && src

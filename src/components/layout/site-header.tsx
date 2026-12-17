@@ -67,9 +67,9 @@ const careersMenu: MenuSectionData[] = [
   {
     title: "Careers",
     links: [
-      { label: "Working with Us", href: "/contact" },
-      { label: "Our People & Teams", href: "/about" },
-      { label: "Professional Development", href: "/about/identity" }
+      { label: "Working with Us", href: "/careers#opportunities" },
+      { label: "Our People & Teams", href: "/careers#teams" },
+      { label: "Professional Development", href: "/careers#development" }
     ]
   }
 ];
@@ -95,7 +95,7 @@ const mobileNavItems: MobileNavItem[] = [
   { id: "services", label: "Services", href: "/services", children: servicesMenu.flatMap((section) => section.links) },
   { id: "policy", label: "Policy", href: "/policy", children: policyMenu[0].links },
   { id: "portfolio", label: "Portfolio", href: "/projects" },
-  { id: "careers", label: "Careers", href: "/contact", children: careersMenu[0].links },
+  { id: "careers", label: "Careers", href: "/careers", children: careersMenu[0].links },
   { id: "contact", label: "Contact Us", href: "/contact" }
 ];
 
@@ -181,7 +181,7 @@ export function SiteHeader() {
           </div>
           <Link href="/projects">Portfolio</Link>
           <div className="company-nav-item" onPointerEnter={() => setDesktopMenuDismissed(false)}>
-            <Link href="/contact" className="company-nav-link">Careers</Link>
+            <Link href="/careers" className="company-nav-link">Careers</Link>
             <MegaMenu sections={careersMenu} />
           </div>
         </nav>

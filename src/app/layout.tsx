@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Nunito, Roboto } from "next/font/google";
 import { SiteHeader } from "@/components/layout/site-header";
 import { SiteFooter } from "@/components/layout/site-footer";
+import { BackToTop } from "@/components/layout/back-to-top";
 import "./globals.css";
 
 const roboto = Roboto({
@@ -38,6 +39,7 @@ export default function RootLayout({
         <SiteHeader />
         {children}
         <SiteFooter />
+        <BackToTop />
       </body>
     </html>
   );

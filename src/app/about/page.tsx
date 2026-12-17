@@ -5,7 +5,7 @@ import { ImageWithSkeleton } from "@/components/ui/image-with-skeleton";
 const companyCards = [
   {
     title: "Our identity",
-    description: "Kinetic Electromechanical is a global integrated engineering company that produces and markets energy solutions.",
+    description: "Kinetic Electromechanic is a global integrated engineering company that produces and markets energy solutions.",
     image: "https://images.unsplash.com/photo-1542332213-31f87348057f?auto=format&fit=crop&w=1340&q=85"
   },
   {
